@@ -1,5 +1,9 @@
 #!/bin/bash
 # Install dialog and lnav
+if ! command -v dialog >/dev/null 2>&1; then
+	echo "Error: 'dialog' is not installed. Please install it (e.g. 'sudo apt install dialog') and try again." >&2
+	exit 1
+fi
 termWidth=$(tput cols)
 termHeight=$(tput lines)
 largeDialogWidth=$(( termWidth * 80 / 100 ))
