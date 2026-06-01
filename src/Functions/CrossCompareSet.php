@@ -2,7 +2,6 @@
 
 namespace j45l\functional;
 
-use Traversable;
 use j45l\functional\Tuples\Pair;
 
 use function iterator_to_array as iteratorToArray;
@@ -14,7 +13,7 @@ use function iterator_to_array as iteratorToArray;
  */
 function crossCompareSet(iterable $collection): array
 {
-    $collection = unindex($collection instanceof Traversable ? iteratorToArray($collection) : $collection);
+    $collection = iteratorToArray(unindex($collection));
     $aggregation = [];
 
     foreach (range(0, count($collection) - 2) as $i) {

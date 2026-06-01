@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace j45l\functional\Test\Unit\Functions;
 
 use j45l\functional\Optimization\MemoizeTrait;
-use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\CoversTrait;
 use PHPUnit\Framework\TestCase;
 
 use function j45l\functional\first;
@@ -17,7 +17,7 @@ interface MemoizingSubject
     public function calls(): int;
 }
 
-#[CoversClass(MemoizeTrait::class)]
+#[CoversTrait(MemoizeTrait::class)]
 class MemoizeTest extends TestCase // phpcs:ignore
 {
     /** @use MemoizeTrait<int> */

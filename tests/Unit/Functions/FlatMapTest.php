@@ -24,7 +24,7 @@ class FlatMapTest extends TestCase
             return [1 => 'A', 2 => 'B', 3 => 'C'][$item];
         };
 
-        assertEquals(['A', 'B', 'C'], flatMap(['a' => 1, 'b' => 2, 'c' => 3], $map));
+        assertEquals(['A', 'B', 'C'], iterator_to_array(flatMap(['a' => 1, 'b' => 2, 'c' => 3], $map)));
         assertEquals(3, $mappedTimes);
     }
 
@@ -34,7 +34,7 @@ class FlatMapTest extends TestCase
 
         assertEquals(
             ['A', 'B1', 'B2', 'C'],
-            flatMap(['a' => 1, 'b' => 2, 'c' => 3, 'd' => 4], $this->mapper($mappedTimes))
+            iterator_to_array(flatMap(['a' => 1, 'b' => 2, 'c' => 3, 'd' => 4], $this->mapper($mappedTimes)))
         );
         assertEquals(4, $mappedTimes);
     }
@@ -45,7 +45,7 @@ class FlatMapTest extends TestCase
 
         assertEquals(
             ['A', 'B1', 'B2', 'C'],
-            flatMap(['a' => 1, 'b' => 2, 'c' => 3, 'd' => 4], $this->mapper($mappedTimes))
+            iterator_to_array(flatMap(['a' => 1, 'b' => 2, 'c' => 3, 'd' => 4], $this->mapper($mappedTimes)))
         );
         assertEquals(4, $mappedTimes);
     }
@@ -59,7 +59,7 @@ class FlatMapTest extends TestCase
             return [1 => 'A', 2 => 'B', 3 => 'C'][$item];
         };
 
-        assertEquals([], map([], $map));
+        assertEquals([], iterator_to_array(map([], $map)));
         assertEquals(0, $mappedTimes);
     }
 

@@ -15,7 +15,7 @@ Pick elements out of any `iterable` without hand-rolling loops: `first` / `last`
 
 ### Collection transformation
 Reshape and combine collections: `map`, `flatMap`, `reindex`, `fold` / `foldRight`, `reduce` / `reduceRight`, `sum`,
-`merge` / `mergeGenerator`, `zip` / `unzip`, `concat`, `cartesianProduct`, `crossCompareSet`, `from` / `upTo`,
+`merge` / `chain`, `zip` / `unzip`, `concat`, `cartesianProduct`, `crossCompareSet`, `from` / `upTo`,
 `recurseTimes`, and conversions between iterables, arrays and generators (`toArray`, `toGenerator`, `toIterable`,
 `yieldIterable`, `unindex`).
 
@@ -53,11 +53,82 @@ A handful of assertion helpers in `PHPUnitFunctions.php` for testing code writte
 
 ## Design notes
 
-* The library targets PHP 8.2+.
-* Most functions accept any `iterable` as input and return an `array`. Some fully consume generators — beware of
-  infinite ones.
+* The library targets PHP 8.4+.
+* All collection functions accept any `iterable` as input.
 * Only `\Closure` is accepted where a function is expected (not the looser `callable`). Wrap anything else in an arrow
   function, e.g. `fn(...$a) => strtolower(...$a)`.
+
+### Laziness: transforms return `Generator`, reducers return values
+
+Collection **transforms** are lazy — they return `Generator`:
+
+| Returns `Generator` (lazy) | `map`, `select`, `reject`, `flatMap`, `pluck`, `reindex`, `from`, `upTo`, `tail`, `unindex`, `merge`, `chain`, `toGenerator`, `yieldIterable` |
+|---|---|
+
+Collection **reducers** are eager — they collapse to a single value or an aggregated collection:
+
+| Returns scalar / array (eager) | `reduce`, `reduceRight`, `fold`, `foldRight`, `sum`, `first`, `last`, `head`, `every`, `some`, `none`, `best`, `worst`, `mapFirst`, `zip`, `unzip`, `cartesianProduct`, `traverse`, `crossCompareSet`, `butLast`, `toArray` |
+
+Why: the transform/reducer distinction is sharp — transforms map elements to new elements (laziness is meaningful, especially for chains and infinite sources); reducers consume the whole input anyway.
+
+### `*Array` eager siblings
+
+Every lazy transform has a sibling with an `Array` suffix that returns an
+`array` directly — same algorithm, no `Generator` overhead. Use these when you
+know you need an array out (matters in tight loops or when the result is
+immediately consumed by an array function):
+
+```php
+$out = mapArray([1, 2, 3], fn ($x) => $x * 2);          // [2, 4, 6]
+$out = selectArray([1, 2, 3, 4], fn ($x) => $x > 2);     // [2 => 3, 3 => 4]
+$out = mergeArray([1, 2], [3, 4]);                        // [1, 2, 3, 4]
+```
+
+Pairs:
+
+| Lazy (`Generator`) | Eager (`array`) |
+|---|---|
+| `map` | `mapArray` |
+| `select` | `selectArray` |
+| `reject` | `rejectArray` |
+| `flatMap` | `flatMapArray` |
+| `pluck` | `pluckArray` |
+| `reindex` | `reindexArray` |
+| `from` | `fromArray` |
+| `upTo` | `upToArray` |
+| `tail` | `tailArray` |
+| `unindex` | `unindexArray` |
+| `merge` | `mergeArray` |
+
+If you already have a lazy result and need an array, wrap it:
+
+```php
+$out = iterator_to_array(map([1, 2, 3], fn ($x) => $x * 2));
+// or: $out = toArray(map([1, 2, 3], fn ($x) => $x * 2));
+```
+
+The two paths produce the same array; `mapArray(...)` is faster (single pass,
+no Generator allocation).
+
+To compose lazy transforms (no intermediate arrays allocated):
+
+```php
+$squaresOfEvens = map(
+    select([1, 2, 3, 4, 5, 6], fn ($x) => $x % 2 === 0),
+    fn ($x) => $x ** 2,
+);
+foreach ($squaresOfEvens as $n) { … }   // yields 4, 16, 36 one at a time
+```
+
+### Closure signature
+
+Transform closures receive `(value, key, collection)`:
+
+```php
+map($items, fn ($value, $key, $collection) => ...);
+```
+
+The `$key` and `$collection` arguments are optional — use them when you need them, omit them otherwise (PHP allows underspecified parameter lists).
 
 ## Install
 
@@ -70,3 +141,7 @@ composer require j45l/functional-php
 Per-function reference with signatures and examples: [Functions](./documentation/Functions.md).
 
 For anything not covered there, the unit tests under `tests/` are the source of truth.
+
+## Companion packages
+
+- [`j45l/rwp-php`](../rwp-php) — Railway Oriented Programming primitives (`Option<T>`, `Result<T, E>`, `Task<T, E>`). Built on top of this library.

@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace j45l\functional;
 
-use function is_null as isNull;
+use Traversable;
+
+use function iterator_to_array as iteratorToArray;
 
 /**
  * @phpstan-param iterable<mixed> $collection Collection
@@ -14,10 +16,10 @@ use function is_null as isNull;
  */
 function reduceRight(iterable $collection, callable $fn, mixed $initial = null): mixed
 {
-    end($collection);
-    while (!isNull(key($collection))) {
-        $initial = $fn($initial, current($collection), key($collection), $collection);
-        prev($collection);
+    $materialised = $collection instanceof Traversable ? iteratorToArray($collection) : $collection;
+
+    foreach (array_reverse($materialised, true) as $index => $value) {
+        $initial = $fn($initial, $value, $index, $materialised);
     }
 
     return $initial;

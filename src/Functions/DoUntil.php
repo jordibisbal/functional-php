@@ -12,11 +12,13 @@ use Closure;
  * @param (Closure():R)|null $return
  * @phpstan-return ($return is null ? null : R)
  */
-function doUntil(Closure $predicate, Closure $fn, Closure $return = null): mixed
+function doUntil(Closure $predicate, Closure $fn, ?Closure $return = null): mixed
 {
+    $return ??= nop(...);
+
     do {
         $fn();
     } while (!$predicate());
 
-    return ($return ?? nop(...))();
+    return $return();
 }

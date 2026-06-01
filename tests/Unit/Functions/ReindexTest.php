@@ -22,7 +22,7 @@ class ReindexTest extends TestCase
             return ['a' => 'A', 'b' => 'B', 'c' => 'C'][$key];
         };
 
-        assertEquals(['A' => 1, 'B' => 2, 'C' => 3], reindex(['a' => 1, 'b' => 2, 'c' => 3], $reindex));
+        assertEquals(['A' => 1, 'B' => 2, 'C' => 3], iterator_to_array(reindex(['a' => 1, 'b' => 2, 'c' => 3], $reindex)));
         assertEquals(3, $mappedTimes);
     }
 
@@ -35,7 +35,7 @@ class ReindexTest extends TestCase
             return [1 => 'A', 2 => 'B', 3 => 'C'][$item];
         };
 
-        assertEquals([], reindex([], $reindex));
+        assertEquals([], iterator_to_array(reindex([], $reindex)));
         assertEquals(0, $mappedTimes);
     }
 }

@@ -24,7 +24,7 @@ function traverse(iterable $collection, array $selectMap): array
             return with(
                 first($mapSelect)[0] ?? trueFn(...),
                 first($mapSelect)[1] ?? identity(...),
-                tail($mapSelect)
+                iterator_to_array(tail($mapSelect))
             )(static fn ($currentPredicate, $currentMapper, $leftMapSelect) => reduce(
                 $branch,
                 fn ($projections, $node, $index) => [

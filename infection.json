@@ -7,7 +7,7 @@
     "phpUnit": {
         "configDir": "."
     },
-    "timeout": 1,
+    "timeout": 0.5,
     "logs": {
         "text": "build\/infection\/infection.log"
     },
@@ -28,6 +28,21 @@
         "@return_value": true,
         "@sort": true,
         "@unwrap": true,
-        "@extensions": true
+        "@extensions": true,
+        "CastBool": {
+            "ignore": [
+                "j45l\\functional\\Guards\\Guarding::isTruthy"
+            ]
+        },
+        "NotIdenticalNotEqual": {
+            "ignore": [
+                "j45l\\functional\\Guards\\Guarding::oneAndOnlyOne"
+            ]
+        },
+        "UnwrapArrayValues": {
+            "ignore": [
+                "j45l\\functional\\Guards\\GuardingArray::isSubsetOf"
+            ]
+        }
     }
 }

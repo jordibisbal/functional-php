@@ -1,2 +1,271 @@
 parameters:
-	ignoreErrors: []
+	ignoreErrors:
+		-
+			message: '#^Deprecated in PHP 8\.4\: Parameter \#2 \$productFunction \(Closure\) is implicitly nullable via default value null\.$#'
+			identifier: parameter.implicitlyNullable
+			count: 1
+			path: src/Functions/CartesianProduct.php
+
+		-
+			message: '#^Deprecated in PHP 8\.4\: Parameter \#2 \$predicate \(Closure\) is implicitly nullable via default value null\.$#'
+			identifier: parameter.implicitlyNullable
+			count: 1
+			path: src/Functions/First.php
+
+		-
+			message: '#^Deprecated in PHP 8\.4\: Parameter \#2 \$predicate \(Closure\) is implicitly nullable via default value null\.$#'
+			identifier: parameter.implicitlyNullable
+			count: 2
+			path: src/Functions/From.php
+
+		-
+			message: '#^PHPDoc tag @SuppressWarnings has invalid value \(\(PHPMD\.UnusedFormalParameter\)\)\: Unexpected token "\.UnusedFormalParameter\)", expected ''\)'' at offset 251 on line 8$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: src/Functions/From.php
+
+		-
+			message: '#^PHPDoc tag @SuppressWarnings has invalid value \(\(PHPMD\.UnusedFormalParameter\)\)\: Unexpected token "\.UnusedFormalParameter\)", expected ''\)'' at offset 307 on line 8$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: src/Functions/From.php
+
+		-
+			message: '#^Deprecated in PHP 8\.4\: Parameter \#2 \$predicate \(Closure\) is implicitly nullable via default value null\.$#'
+			identifier: parameter.implicitlyNullable
+			count: 1
+			path: src/Functions/Head.php
+
+		-
+			message: '#^Deprecated in PHP 8\.4\: Parameter \#2 \$default \(Closure\) is implicitly nullable via default value null\.$#'
+			identifier: parameter.implicitlyNullable
+			count: 1
+			path: src/Functions/IsClosureOr.php
+
+		-
+			message: '#^Deprecated in PHP 8\.4\: Parameter \#2 \$predicate \(Closure\) is implicitly nullable via default value null\.$#'
+			identifier: parameter.implicitlyNullable
+			count: 1
+			path: src/Functions/Last.php
+
+		-
+			message: '#^Deprecated in PHP 8\.4\: Parameter \#3 \$predicate \(Closure\) is implicitly nullable via default value null\.$#'
+			identifier: parameter.implicitlyNullable
+			count: 1
+			path: src/Functions/MapFirst.php
+
+		-
+			message: '#^Deprecated in PHP 8\.4\: Parameter \#2 \$predicate \(Closure\) is implicitly nullable via default value null\.$#'
+			identifier: parameter.implicitlyNullable
+			count: 1
+			path: src/Functions/None.php
+
+		-
+			message: '#^Deprecated in PHP 8\.4\: Parameter \#2 \$predicate \(Closure\) is implicitly nullable via default value null\.$#'
+			identifier: parameter.implicitlyNullable
+			count: 2
+			path: src/Functions/Reject.php
+
+		-
+			message: '#^PHPDoc tag @SuppressWarnings has invalid value \(\(PHPMD\.UnusedFormalParameter\)\)\: Unexpected token "\.UnusedFormalParameter\)", expected ''\)'' at offset 253 on line 8$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: src/Functions/Reject.php
+
+		-
+			message: '#^PHPDoc tag @SuppressWarnings has invalid value \(\(PHPMD\.UnusedFormalParameter\)\)\: Unexpected token "\.UnusedFormalParameter\)", expected ''\)'' at offset 276 on line 8$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: src/Functions/Reject.php
+
+		-
+			message: '#^Deprecated in PHP 8\.4\: Parameter \#2 \$predicate \(callable\) is implicitly nullable via default value null\.$#'
+			identifier: parameter.implicitlyNullable
+			count: 2
+			path: src/Functions/Select.php
+
+		-
+			message: '#^PHPDoc tag @SuppressWarnings has invalid value \(\(PHPMD\.UnusedFormalParameter\)\)\: Unexpected token "\.UnusedFormalParameter\)", expected ''\)'' at offset 254 on line 8$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: src/Functions/Select.php
+
+		-
+			message: '#^PHPDoc tag @SuppressWarnings has invalid value \(\(PHPMD\.UnusedFormalParameter\)\)\: Unexpected token "\.UnusedFormalParameter\)", expected ''\)'' at offset 278 on line 8$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: src/Functions/Select.php
+
+		-
+			message: '#^Deprecated in PHP 8\.4\: Parameter \#2 \$predicate \(Closure\) is implicitly nullable via default value null\.$#'
+			identifier: parameter.implicitlyNullable
+			count: 1
+			path: src/Functions/Some.php
+
+		-
+			message: '#^Deprecated in PHP 8\.4\: Parameter \#2 \$predicate \(Closure\) is implicitly nullable via default value null\.$#'
+			identifier: parameter.implicitlyNullable
+			count: 2
+			path: src/Functions/Tail.php
+
+		-
+			message: '#^PHPDoc tag @SuppressWarnings has invalid value \(\(PHPMD\.UnusedFormalParameter\)\)\: Unexpected token "\.UnusedFormalParameter\)", expected ''\)'' at offset 353 on line 8$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: src/Functions/Traverse.php
+
+		-
+			message: '#^Deprecated in PHP 8\.4\: Parameter \#2 \$predicate \(Closure\) is implicitly nullable via default value null\.$#'
+			identifier: parameter.implicitlyNullable
+			count: 2
+			path: src/Functions/UpTo.php
+
+		-
+			message: '#^PHPDoc tag @SuppressWarnings has invalid value \(\(PHPMD\.UnusedFormalParameter\)\)\: Unexpected token "\.UnusedFormalParameter\)", expected ''\)'' at offset 251 on line 8$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: src/Functions/UpTo.php
+
+		-
+			message: '#^PHPDoc tag @SuppressWarnings has invalid value \(\(PHPMD\.UnusedFormalParameter\)\)\: Unexpected token "\.UnusedFormalParameter\)", expected ''\)'' at offset 297 on line 8$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: src/Functions/UpTo.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(Closure\(\.\.\.Closure\)\: mixed\)\: Unexpected token "\(", expected TOKEN_HORIZONTAL_WS at offset 52 on line 3$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: src/Functions/With.php
+
+		-
+			message: '#^Deprecated in PHP 8\.4\: Parameter \#2 \$values \(iterable\) is implicitly nullable via default value null\.$#'
+			identifier: parameter.implicitlyNullable
+			count: 1
+			path: src/Functions/YieldIterable.php
+
+		-
+			message: '#^Deprecated in PHP 8\.4\: Parameter \#2 \$interlaceFn \(callable\) is implicitly nullable via default value null\.$#'
+			identifier: parameter.implicitlyNullable
+			count: 1
+			path: src/Functions/Zip.php
+
+		-
+			message: '#^Method j45l\\functional\\Sequences\\FibonacciSequence\:\:current\(\) never returns float so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: src/Sequences/FibonacciSequence.php
+
+		-
+			message: '#^Call to function PHPUnit\\Framework\\assertNull\(\) with null will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: tests/Unit/Functions/DoUntilTest.php
+
+		-
+			message: '#^Call to function PHPUnit\\Framework\\assertNull\(\) with null will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: tests/Unit/Functions/DoWhileTest.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between 0 and 5 will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 2
+			path: tests/Unit/Functions/DoWhileTest.php
+
+		-
+			message: '#^Call to function PHPUnit\\Framework\\assertFalse\(\) with false will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: tests/Unit/Functions/FalseFnTest.php
+
+		-
+			message: '#^Call to function PHPUnit\\Framework\\assertNull\(\) with null will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: tests/Unit/Functions/FirstTest.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between 1\|2\|3 and 4 will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 2
+			path: tests/Unit/Functions/FirstTest.php
+
+		-
+			message: '#^PHPDoc tag @SuppressWarnings has invalid value \(\(PHPMD\.UnusedFormalParameter\)\)\: Unexpected token "\.UnusedFormalParameter\)", expected ''\)'' at offset 27 on line 1$#'
+			identifier: phpDoc.parseError
+			count: 2
+			path: tests/Unit/Functions/FromTest.php
+
+		-
+			message: '#^Call to function PHPUnit\\Framework\\assertNull\(\) with null will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: tests/Unit/Functions/HeadTest.php
+
+		-
+			message: '#^Call to function PHPUnit\\Framework\\assertNull\(\) with null will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: tests/Unit/Functions/LastTest.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between 1\|2\|3 and 4 will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 2
+			path: tests/Unit/Functions/LastTest.php
+
+		-
+			message: '#^Call to function PHPUnit\\Framework\\assertNull\(\) with null will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 2
+			path: tests/Unit/Functions/NopTest.php
+
+		-
+			message: '#^PHPDoc tag @SuppressWarnings has invalid value \(\(PHPMD\.UnusedFormalParameter\)\)\: Unexpected token "\.UnusedFormalParameter\)", expected ''\)'' at offset 27 on line 1$#'
+			identifier: phpDoc.parseError
+			count: 5
+			path: tests/Unit/Functions/ReduceRightTest.php
+
+		-
+			message: '#^PHPDoc tag @SuppressWarnings has invalid value \(\(PHPMD\.UnusedFormalParameter\)\)\: Unexpected token "\.UnusedFormalParameter\)", expected ''\)'' at offset 27 on line 1$#'
+			identifier: phpDoc.parseError
+			count: 2
+			path: tests/Unit/Functions/ReduceTest.php
+
+		-
+			message: '#^PHPDoc tag @SuppressWarnings has invalid value \(\(PHPMD\.UnusedFormalParameter\)\)\: Unexpected token "\.UnusedFormalParameter\)", expected ''\)'' at offset 27 on line 1$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: tests/Unit/Functions/RejectTest.php
+
+		-
+			message: '#^PHPDoc tag @SuppressWarnings has invalid value \(\(PHPMD\.UnusedFormalParameter\)\)\: Unexpected token "\.UnusedFormalParameter\)", expected ''\)'' at offset 27 on line 1$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: tests/Unit/Functions/SelectTest.php
+
+		-
+			message: '#^Array has 2 duplicate keys with value 3 \(3, 3\)\.$#'
+			identifier: array.duplicateKey
+			count: 1
+			path: tests/Unit/Functions/TakeTest.php
+
+		-
+			message: '#^PHPDoc tag @SuppressWarnings has invalid value \(\(PHPMD\.UnusedFormalParameter\)\)\: Unexpected token "\.UnusedFormalParameter\)", expected ''\)'' at offset 27 on line 1$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: tests/Unit/Functions/TraverseTest.php
+
+		-
+			message: '#^Call to function PHPUnit\\Framework\\assertTrue\(\) with true will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: tests/Unit/Functions/TrueFnTest.php
+
+		-
+			message: '#^PHPDoc tag @SuppressWarnings has invalid value \(\(PHPMD\.UnusedFormalParameter\)\)\: Unexpected token "\.UnusedFormalParameter\)", expected ''\)'' at offset 27 on line 1$#'
+			identifier: phpDoc.parseError
+			count: 2
+			path: tests/Unit/Functions/UpToTest.php

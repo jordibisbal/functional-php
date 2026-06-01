@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace j45l\functional\Test\Unit\Functions;
 
 use PHPUnit\Framework\Attributes\CoversFunction;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 use function j45l\functional\take;
@@ -42,9 +43,9 @@ class TakeTest extends TestCase
      * @phpstan-param array<mixed>|object $target
      * @param int|string|array<string|int> $propertyName
      * @param mixed $value
-     * @dataProvider takeDataProvider
      * @noinspection PhpPluralMixedCanBeReplacedWithArrayInspection
      */
+    #[DataProvider('takeDataProvider')]
     public function testTake($target, array|int|string $propertyName, mixed $value): void
     {
         self::assertEquals($value, take($target, $propertyName, 'default'));

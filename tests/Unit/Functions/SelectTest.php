@@ -8,6 +8,7 @@ use ArrayIterator;
 use PHPUnit\Framework\Attributes\CoversFunction;
 use PHPUnit\Framework\TestCase;
 
+use function iterator_to_array;
 use function j45l\functional\select;
 
 #[CoversFunction('j45l\functional\select')]
@@ -37,18 +38,18 @@ class SelectTest extends TestCase
     {
         $callback = static fn($value, $key, $collection) => $value === 'value' && $key !== '';
 
-        self::assertSame(['value', 2 => 'value'], select($this->list, $callback));
-        self::assertSame(['value', 2 => 'value'], select($this->listIterator, $callback));
-        self::assertSame(['k1' => 'value', 'k3' => 'value'], select($this->hash, $callback));
-        self::assertSame(['k1' => 'value', 'k3' => 'value'], select($this->hashIterator, $callback));
+        self::assertSame(['value', 2 => 'value'], iterator_to_array(select($this->list, $callback)));
+        self::assertSame(['value', 2 => 'value'], iterator_to_array(select($this->listIterator, $callback)));
+        self::assertSame(['k1' => 'value', 'k3' => 'value'], iterator_to_array(select($this->hash, $callback)));
+        self::assertSame(['k1' => 'value', 'k3' => 'value'], iterator_to_array(select($this->hashIterator, $callback)));
     }
 
     public function testPassNoCallable(): void
     {
-        self::assertSame(['value', 'wrong', 'value'], select($this->list));
-        self::assertSame(['value', 'wrong', 'value'], select($this->listIterator));
-        self::assertSame(['k1' => 'value', 'k2' => 'wrong', 'k3' => 'value'], select($this->hash));
-        self::assertSame(['k1' => 'value', 'k2' => 'wrong', 'k3' => 'value'], select($this->hashIterator));
-        self::assertSame([0 => true, 2 => true], select([true, false, true]));
+        self::assertSame(['value', 'wrong', 'value'], iterator_to_array(select($this->list)));
+        self::assertSame(['value', 'wrong', 'value'], iterator_to_array(select($this->listIterator)));
+        self::assertSame(['k1' => 'value', 'k2' => 'wrong', 'k3' => 'value'], iterator_to_array(select($this->hash)));
+        self::assertSame(['k1' => 'value', 'k2' => 'wrong', 'k3' => 'value'], iterator_to_array(select($this->hashIterator)));
+        self::assertSame([0 => true, 2 => true], iterator_to_array(select([true, false, true])));
     }
 }

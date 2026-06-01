@@ -4,6 +4,7 @@ namespace j45l\functional\Test\Unit\Functions;
 
 use j45l\functional\Tuples\Pair;
 use PHPUnit\Framework\Attributes\CoversFunction;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 use function j45l\functional\crossCompareSet;
@@ -32,9 +33,9 @@ class CrossCompareSetTest extends TestCase
     /**
      * @param        array<mixed>|Null   $result
      * @param        array<array<mixed>> $vectors
-     * @dataProvider quotientProductProvider
      * @noinspection PhpPluralMixedCanBeReplacedWithArrayInspection
      */
+    #[DataProvider('quotientProductProvider')]
     public function testCrossCompareSetFromArray(?array $result, array $vectors): void
     {
         $this->assertEquals($result, crossCompareSet($vectors));
@@ -43,9 +44,9 @@ class CrossCompareSetTest extends TestCase
     /**
      * @param        array<mixed>|Null   $result
      * @param        array<array<mixed>> $vectors
-     * @dataProvider quotientProductProvider
      * @noinspection PhpPluralMixedCanBeReplacedWithArrayInspection
      */
+    #[DataProvider('quotientProductProvider')]
     public function testCrossCompareSetFromGenerator(?array $result, array $vectors): void
     {
         $this->assertEquals($result, crossCompareSet(yieldIterable($vectors)));

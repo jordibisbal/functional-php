@@ -38,14 +38,14 @@ class UpToTest extends TestCase
     {
         $callback = static fn ($value, $key, $collection) => $value === 'wrong';
 
-        self::assertSame(['value', 'wrong'], upTo($this->list, $callback));
-        self::assertSame(['value', 'wrong'], upTo($this->listIterator, $callback));
+        self::assertSame(['value', 'wrong'], iterator_to_array(upTo($this->list, $callback)));
+        self::assertSame(['value', 'wrong'], iterator_to_array(upTo($this->listIterator, $callback)));
     }
 
     public function testEmptyCollection(): void
     {
-        self::assertSame([], upTo([], trueFn(...)));
-        self::assertSame([], upTo(new ArrayIterator([]), trueFn(...)));
+        self::assertSame([], iterator_to_array(upTo([], trueFn(...))));
+        self::assertSame([], iterator_to_array(upTo(new ArrayIterator([]), trueFn(...))));
     }
 
     /** @SuppressWarnings(PHPMD.UnusedFormalParameter) */
@@ -53,17 +53,17 @@ class UpToTest extends TestCase
     {
         $callback = static fn ($value, $key, $collection) => $key === 'k2';
 
-        self::assertSame(['k1'=> 'value', 'k2'=> 'wrong'], upTo($this->hash, $callback));
-        self::assertSame(['k1'=> 'value', 'k2'=> 'wrong'], upTo($this->hashIterator, $callback));
+        self::assertSame(['k1'=> 'value', 'k2'=> 'wrong'], iterator_to_array(upTo($this->hash, $callback)));
+        self::assertSame(['k1'=> 'value', 'k2'=> 'wrong'], iterator_to_array(upTo($this->hashIterator, $callback)));
     }
 
     public function testPassNoCallableSelectsUpToFirstTruthy(): void
     {
-        self::assertSame(['value'], upTo($this->list));
-        self::assertSame(['value'], upTo($this->listIterator));
-        self::assertSame(['k1' => 'value'], upTo($this->hash));
-        self::assertSame(['k1' => 'value'], upTo($this->hashIterator));
-        self::assertSame([true], upTo([true, false, true]));
-        self::assertSame([false, true], upTo([false, true, true]));
+        self::assertSame(['value'], iterator_to_array(upTo($this->list)));
+        self::assertSame(['value'], iterator_to_array(upTo($this->listIterator)));
+        self::assertSame(['k1' => 'value'], iterator_to_array(upTo($this->hash)));
+        self::assertSame(['k1' => 'value'], iterator_to_array(upTo($this->hashIterator)));
+        self::assertSame([true], iterator_to_array(upTo([true, false, true])));
+        self::assertSame([false, true], iterator_to_array(upTo([false, true, true])));
     }
 }

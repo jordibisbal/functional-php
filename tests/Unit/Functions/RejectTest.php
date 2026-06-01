@@ -37,18 +37,18 @@ class RejectTest extends TestCase
     {
         $predicate = static fn($value, $key, $collection) => $value === 'value' || $key === 'k2';
 
-        self::assertSame([1 => 'correct'], reject($this->list, $predicate));
-        self::assertSame([1 => 'correct'], reject($this->listIterator, $predicate));
-        self::assertSame(['k3' => 'correct'], reject($this->hash, $predicate));
-        self::assertSame(['k3' => 'correct'], reject($this->hashIterator, $predicate));
+        self::assertSame([1 => 'correct'], iterator_to_array(reject($this->list, $predicate)));
+        self::assertSame([1 => 'correct'], iterator_to_array(reject($this->listIterator, $predicate)));
+        self::assertSame(['k3' => 'correct'], iterator_to_array(reject($this->hash, $predicate)));
+        self::assertSame(['k3' => 'correct'], iterator_to_array(reject($this->hashIterator, $predicate)));
     }
 
     public function testPassNoCallable(): void
     {
-        self::assertSame([], reject($this->list));
-        self::assertSame([], reject($this->listIterator));
-        self::assertSame([], reject($this->hash));
-        self::assertSame([], reject($this->hashIterator));
-        self::assertSame([1 => false], reject([true, false, true]));
+        self::assertSame([], iterator_to_array(reject($this->list)));
+        self::assertSame([], iterator_to_array(reject($this->listIterator)));
+        self::assertSame([], iterator_to_array(reject($this->hash)));
+        self::assertSame([], iterator_to_array(reject($this->hashIterator)));
+        self::assertSame([1 => false], iterator_to_array(reject([true, false, true])));
     }
 }

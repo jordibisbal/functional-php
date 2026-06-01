@@ -8,15 +8,21 @@ use Closure;
 
 /**
  * @template R
+ *
  * @param Closure():bool $predicate
  * @param Closure():R|null $onFinish
+ *
  * @phpstan-return ($onFinish is null ? null : R)
+ *
+ * @noinspection PhpMixedReturnTypeCanBeReducedInspection
  */
-function doWhile(Closure $predicate, Closure $fn, Closure $onFinish = null): mixed
+function doWhile(Closure $predicate, Closure $fn, ?Closure $onFinish = null): mixed
 {
+    $onFinish ??= nop(...);
+
     while ($predicate()) {
         $fn();
     }
 
-    return ($onFinish ?? nop(...))();
+    return $onFinish();
 }

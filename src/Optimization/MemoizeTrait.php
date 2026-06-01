@@ -30,7 +30,7 @@ trait MemoizeTrait
      * @param ((Closure(mixed...):T)|null)|null $callback
      * @return Closure(mixed...):?T
      */
-    private static function memoize(Closure $callback = null): Closure
+    private static function memoize(?Closure $callback = null): Closure
     {
         $callback ??= identity(...);
 

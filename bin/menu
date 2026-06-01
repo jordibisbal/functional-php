@@ -23,6 +23,34 @@ function execute() {
 	eval "$cmd" 2>&1
 }
 
+function openReport() {
+	local file=$1
+	local winPath
+	if grep -qi microsoft /proc/version 2>/dev/null; then
+		if command -v wslview >/dev/null 2>&1; then
+			wslview "$file"
+			return
+		fi
+		winPath=$(wslpath -w "$file")
+		if command -v explorer.exe >/dev/null 2>&1; then
+			explorer.exe "$winPath" || true
+		elif [ -x /mnt/c/Windows/explorer.exe ]; then
+			/mnt/c/Windows/explorer.exe "$winPath" || true
+		elif [ -x /mnt/c/Windows/System32/cmd.exe ]; then
+			/mnt/c/Windows/System32/cmd.exe /c start "" "$winPath"
+		else
+			echo "No Windows opener found. Report at: $file" >&2
+		fi
+	elif command -v xdg-open >/dev/null 2>&1; then
+		xdg-open "$file"
+	elif command -v open >/dev/null 2>&1; then
+		open "$file"
+	else
+		echo "No opener found. Report at: $file" >&2
+	fi
+}
+export -f openReport
+
 function progressThenTail() {
 	path=$1
 	cmd=$2
@@ -49,7 +77,7 @@ function testMutant() {
 
 function testUnitCoverage() {
     echo -e "\nUnitary tests...\n"
-    execute "$home/.." "XDEBUG_MODE=coverage vendor/bin/phpunit  --coverage-html build/coverage && open build/coverage/index.html"
+    execute "$home/.." "XDEBUG_MODE=coverage vendor/bin/phpunit  --coverage-html build/coverage && openReport build/coverage/index.html"
 }
 
 function tests() {

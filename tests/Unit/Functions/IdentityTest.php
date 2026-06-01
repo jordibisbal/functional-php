@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace j45l\functional\Test\Unit\Functions;
 
 use PHPUnit\Framework\Attributes\CoversFunction;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 use function j45l\functional\identity;
@@ -28,7 +29,7 @@ class IdentityTest extends TestCase
         ];
     }
 
-    /** @dataProvider valuesProvider */
+    #[DataProvider('valuesProvider')]
     public function testFalse(mixed $x): void
     {
         assertSame($x, identity($x));

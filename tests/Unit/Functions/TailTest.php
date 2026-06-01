@@ -8,6 +8,7 @@ use ArrayIterator;
 use PHPUnit\Framework\Attributes\CoversFunction;
 use PHPUnit\Framework\TestCase;
 
+use function iterator_to_array;
 use function j45l\functional\tail;
 
 #[CoversFunction('j45l\functional\tail')]
@@ -35,21 +36,21 @@ class TailTest extends TestCase
     {
         $fn = static fn ($x): bool => $x > 2;
 
-        self::assertSame([3 => 4], tail($this->list, $fn));
-        self::assertSame([3 => 4], tail($this->listIterator, $fn));
-        self::assertSame([], tail($this->badArray, $fn));
-        self::assertSame([], tail($this->badIterator, $fn));
+        self::assertSame([3 => 4], iterator_to_array(tail($this->list, $fn)));
+        self::assertSame([3 => 4], iterator_to_array(tail($this->listIterator, $fn)));
+        self::assertSame([], iterator_to_array(tail($this->badArray, $fn)));
+        self::assertSame([], iterator_to_array(tail($this->badIterator, $fn)));
     }
 
     public function testWithoutCallback(): void
     {
-        self::assertSame([1 => 2, 2 => 3, 3 => 4], tail($this->list));
-        self::assertSame([1 => 2, 2 => 3, 3 => 4], tail($this->list));
-        self::assertSame([1 => 2, 2 => 3, 3 => 4], tail($this->listIterator));
-        self::assertSame([1 => 2, 2 => 3, 3 => 4], tail($this->listIterator));
-        self::assertSame([1 => 0, 2 => 1], tail($this->badArray));
-        self::assertSame([1 => 0, 2 => 1], tail($this->badArray));
-        self::assertSame([1 => 0, 2 => 1], tail($this->badIterator));
-        self::assertSame([1 => 0, 2 => 1], tail($this->badIterator));
+        self::assertSame([1 => 2, 2 => 3, 3 => 4], iterator_to_array(tail($this->list)));
+        self::assertSame([1 => 2, 2 => 3, 3 => 4], iterator_to_array(tail($this->list)));
+        self::assertSame([1 => 2, 2 => 3, 3 => 4], iterator_to_array(tail($this->listIterator)));
+        self::assertSame([1 => 2, 2 => 3, 3 => 4], iterator_to_array(tail($this->listIterator)));
+        self::assertSame([1 => 0, 2 => 1], iterator_to_array(tail($this->badArray)));
+        self::assertSame([1 => 0, 2 => 1], iterator_to_array(tail($this->badArray)));
+        self::assertSame([1 => 0, 2 => 1], iterator_to_array(tail($this->badIterator)));
+        self::assertSame([1 => 0, 2 => 1], iterator_to_array(tail($this->badIterator)));
     }
 }
