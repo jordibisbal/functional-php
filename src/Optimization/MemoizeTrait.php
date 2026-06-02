@@ -8,7 +8,7 @@ use Closure;
 
 use function j45l\functional\identity;
 use function j45l\functional\pipe;
-use function j45l\functional\with;
+use function j45l\functional\let;
 
 /** @template T */
 trait MemoizeTrait
@@ -35,7 +35,7 @@ trait MemoizeTrait
         $callback ??= identity(...);
 
         return static fn (mixed ...$arguments) =>
-            with(self::memoizeTraitKey(...$arguments))(
+            let(self::memoizeTraitKey(...$arguments))(
                 static fn (string $key) => self::$memoizeTraitCache[
                     match (true) {
                         array_key_exists($key, self::$memoizeTraitCache) => $key,

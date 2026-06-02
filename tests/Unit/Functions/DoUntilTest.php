@@ -6,7 +6,7 @@ use PHPUnit\Framework\Attributes\CoversFunction;
 use PHPUnit\Framework\TestCase;
 
 use function j45l\functional\doUntil;
-use function j45l\functional\nop;
+use function j45l\functional\noop;
 use function j45l\functional\trueFn;
 use function PHPUnit\Framework\assertEquals;
 use function PHPUnit\Framework\assertFalse;
@@ -34,7 +34,7 @@ class DoUntilTest extends TestCase
     {
         assertEquals(
             42,
-            doUntil(trueFn(...), nop(...), fn () => 42)
+            doUntil(trueFn(...), noop(...), fn () => 42)
         );
     }
 

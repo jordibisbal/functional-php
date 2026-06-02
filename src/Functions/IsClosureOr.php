@@ -6,9 +6,9 @@ namespace j45l\functional;
 
 use Closure;
 
-function isClosureOr(mixed $value, Closure $default = null): Closure
+function isClosureOr(mixed $value, ?Closure $default = null): Closure
 {
-    $default ??= nop(...);
+    $default ??= noop(...);
 
     return $value instanceof Closure ? $value : $default;
 }

@@ -18,7 +18,7 @@ use Generator;
  */
 function pluck(iterable $collection, string|array $propertyName, mixed $defaultValue = null): Generator
 {
-    return map($collection, fn ($item) => take($item, $propertyName, $defaultValue));
+    return map($collection, fn ($item) => pick($item, $propertyName, $defaultValue));
 }
 
 /**
@@ -33,5 +33,5 @@ function pluck(iterable $collection, string|array $propertyName, mixed $defaultV
  */
 function pluckArray(iterable $collection, string|array $propertyName, mixed $defaultValue = null): array
 {
-    return mapArray($collection, fn ($item) => take($item, $propertyName, $defaultValue));
+    return mapArray($collection, fn ($item) => pick($item, $propertyName, $defaultValue));
 }

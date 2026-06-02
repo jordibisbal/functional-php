@@ -18,7 +18,7 @@ use Closure;
  */
 function doWhile(Closure $predicate, Closure $fn, ?Closure $onFinish = null): mixed
 {
-    $onFinish ??= nop(...);
+    $onFinish ??= noop(...);
 
     while ($predicate()) {
         $fn();

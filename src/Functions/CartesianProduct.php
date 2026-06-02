@@ -15,7 +15,7 @@ use function iterator_to_array as iteratorToArray;
  * @return array<mixed>
  * @noinspection PhpPluralMixedCanBeReplacedWithArrayInspection
   */
-function cartesianProduct(iterable $collections, Closure $productFunction = null): array
+function cartesianProduct(iterable $collections, ?Closure $productFunction = null): array
 {
     $collections = isArray($collections) ? $collections : iteratorToArray($collections);
 
@@ -31,7 +31,7 @@ function cartesianProduct(iterable $collections, Closure $productFunction = null
     return match (true) {
         count($collections) === 0 => [],
         count($collections) === 1 => toArray(head($collections)),
-        count($collections) === 2 => with(...$collections)(
+        count($collections) === 2 => let(...$collections)(
             static fn ($first, $second) => $product($normalize($first), $normalize($second))
         ),
         default => cartesianProduct(

@@ -4,62 +4,89 @@ declare(strict_types=1);
 
 namespace j45l\functional\Test\Unit\Functions;
 
+use ArrayIterator;
 use PHPUnit\Framework\Attributes\CoversFunction;
-use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
+use function iterator_to_array;
 use function j45l\functional\take;
+use function j45l\functional\takeArray;
 
 #[CoversFunction('j45l\functional\take')]
-class TakeTest extends TestCase
+#[CoversFunction('j45l\functional\takeArray')]
+final class TakeTest extends TestCase
 {
-    /**
-     * @return array<array<mixed>>
-     * @noinspection PhpPluralMixedCanBeReplacedWithArrayInspection
-     */
-    public static function takeDataProvider(): array
+    public function testTakeYieldsFirstNElements(): void
     {
-        $target = [
-            1 => 'one',
-            2 => [ 3 => 4 ], 'two three',
-            3 => (object) ['a' => 'b']
-        ];
-
-        return [
-            'Neither array nor object' => ['potato', '1', 'default'],
-            'No property' => [$target, [], 'default'],
-            'Not found in array' => [$target, 'not found', 'default'],
-            'Not found in object' => [(object) $target, 'not found', 'default'],
-            'Index 1' => [$target, '1', 'one'],
-            'Index 2, then 3' => [$target, [2, 3], 4],
-            'Index 1 in object' => [(object) $target, '1', 'one'],
-            'Index 2 in object, then 3' => [(object) $target, [2, 3], 4],
-            'Index 3, then a' => [$target, [3, 'a'], 'b'],
-            'Index 3 in object, then a' => [$target, [3, 'a'], 'b'],
-        ];
+        self::assertSame([1, 2, 3], iterator_to_array(take([1, 2, 3, 4, 5], 3)));
     }
 
-    /**
-     * @phpstan-param array<mixed>|object $target
-     * @param int|string|array<string|int> $propertyName
-     * @param mixed $value
-     * @noinspection PhpPluralMixedCanBeReplacedWithArrayInspection
-     */
-    #[DataProvider('takeDataProvider')]
-    public function testTake($target, array|int|string $propertyName, mixed $value): void
+    public function testTakePreservesKeys(): void
     {
-        self::assertEquals($value, take($target, $propertyName, 'default'));
+        self::assertSame(['a' => 1, 'b' => 2], iterator_to_array(take(['a' => 1, 'b' => 2, 'c' => 3], 2)));
     }
 
-    public function testTakeCanGetPropertyByGetter(): void
+    public function testTakeMoreThanAvailableYieldsAll(): void
     {
-        $object = new class {
-            public function property(): int
-            {
-                return 42;
+        self::assertSame([1, 2], iterator_to_array(take([1, 2], 10)));
+    }
+
+    public function testTakeZeroYieldsNothing(): void
+    {
+        self::assertSame([], iterator_to_array(take([1, 2, 3], 0)));
+    }
+
+    public function testTakeNegativeYieldsNothing(): void
+    {
+        self::assertSame([], iterator_to_array(take([1, 2, 3], -1)));
+    }
+
+    public function testTakeFromIterator(): void
+    {
+        self::assertSame([1, 2], iterator_to_array(take(new ArrayIterator([1, 2, 3, 4]), 2)));
+    }
+
+    public function testTakeShortCircuitsTheInput(): void
+    {
+        $consumed = 0;
+        $producer = function () use (&$consumed): \Generator {
+            while (true) {
+                $consumed++;
+                yield $consumed;
             }
         };
 
-        self::assertEquals(42, take($object, 'property', 'default'));
+        self::assertSame([1, 2, 3], iterator_to_array(take($producer(), 3)));
+        self::assertSame(3, $consumed, 'producer should only run for the items taken');
+    }
+
+    public function testTakeArrayReturnsActualArray(): void
+    {
+        self::assertSame([1, 2, 3], takeArray([1, 2, 3, 4, 5], 3));
+    }
+
+    public function testTakeArrayPreservesKeys(): void
+    {
+        self::assertSame(['a' => 1, 'b' => 2], takeArray(['a' => 1, 'b' => 2, 'c' => 3], 2));
+    }
+
+    public function testTakeArrayZeroReturnsEmpty(): void
+    {
+        self::assertSame([], takeArray([1, 2, 3], 0));
+    }
+
+    public function testTakeArrayNegativeReturnsEmpty(): void
+    {
+        self::assertSame([], takeArray([1, 2, 3], -1));
+    }
+
+    public function testTakeArrayMoreThanAvailableReturnsAll(): void
+    {
+        self::assertSame([1, 2], takeArray([1, 2], 10));
+    }
+
+    public function testTakeArrayFromIterator(): void
+    {
+        self::assertSame([1, 2], takeArray(new ArrayIterator([1, 2, 3, 4]), 2));
     }
 }

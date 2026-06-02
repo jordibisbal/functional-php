@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace j45l\functional;
 
+use Closure;
 use function array_keys as arrayKeys;
 use function array_merge as arrayMerge;
 use function array_unique as arrayUnique;
@@ -14,7 +15,7 @@ use function iterator_to_array as iteratorToArray;
  * @param iterable<iterable<mixed>> $collections
  * @return array<mixed>
  */
-function zip(iterable $collections, callable $interlaceFn = null): array
+function zip(iterable $collections, ?Closure $interlaceFn = null): array
 {
     $interlaceFn ??= static fn (...$items) => $items;
 
@@ -23,7 +24,7 @@ function zip(iterable $collections, callable $interlaceFn = null): array
         static fn (iterable $item) => isArray($item) ? $item : iteratorToArray($item),
     ));
 
-    return with(reduce(
+    return let(reduce(
         $materialised,
         fn ($acc, $collection) => arrayUnique([...$acc, ...arrayKeys($collection)]),
         []

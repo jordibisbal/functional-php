@@ -11,7 +11,7 @@ first-class values, composing behaviour out of small functions, and keeping side
 
 ### Collection filtering and selection
 Pick elements out of any `iterable` without hand-rolling loops: `first` / `last` / `head` / `tail`, `butLast`, `take`,
-`pluck`, `select` / `reject`, `best` / `worst`, and `traverse` for matching against nested tree-like data.
+`pick`, `pluck`, `select` / `reject`, `maxBy` / `minBy`, and `collect` for matching against nested tree-like data.
 
 ### Collection transformation
 Reshape and combine collections: `map`, `flatMap`, `reindex`, `fold` / `foldRight`, `reduce` / `reduceRight`, `sum`,
@@ -26,7 +26,7 @@ Build new functions out of existing ones: `compose`, `pipe`, `partial`, `partial
 Combine and negate predicates and ask boolean questions of collections: `every`, `some`, `none`, `not`.
 
 ### Value functions
-Tiny building blocks that show up everywhere when composing: `identity`, `nop`, `trueFn`, `falseFn`, `value`, `with`.
+Tiny building blocks that show up everywhere when composing: `identity`, `noop`, `trueFn`, `falseFn`, `constant`, `let`.
 
 ### Object & type functions
 Work with values whose type or shape needs checking or adjusting: `isAOr`, `isClosureOr`, `cloneWith` (clones an object
@@ -62,12 +62,12 @@ A handful of assertion helpers in `PHPUnitFunctions.php` for testing code writte
 
 Collection **transforms** are lazy — they return `Generator`:
 
-| Returns `Generator` (lazy) | `map`, `select`, `reject`, `flatMap`, `pluck`, `reindex`, `from`, `upTo`, `tail`, `unindex`, `merge`, `chain`, `toGenerator`, `yieldIterable` |
+| Returns `Generator` (lazy) | `map`, `select`, `reject`, `flatMap`, `pluck`, `reindex`, `from`, `upTo`, `take`, `tail`, `unindex`, `merge`, `chain`, `toGenerator`, `yieldIterable` |
 |---|---|
 
 Collection **reducers** are eager — they collapse to a single value or an aggregated collection:
 
-| Returns scalar / array (eager) | `reduce`, `reduceRight`, `fold`, `foldRight`, `sum`, `first`, `last`, `head`, `every`, `some`, `none`, `best`, `worst`, `mapFirst`, `zip`, `unzip`, `cartesianProduct`, `traverse`, `crossCompareSet`, `butLast`, `toArray` |
+| Returns scalar / array (eager) | `reduce`, `reduceRight`, `fold`, `foldRight`, `sum`, `first`, `last`, `head`, `every`, `some`, `none`, `maxBy`, `minBy`, `mapFirst`, `zip`, `unzip`, `cartesianProduct`, `collect`, `crossCompareSet`, `butLast`, `toArray` |
 
 Why: the transform/reducer distinction is sharp — transforms map elements to new elements (laziness is meaningful, especially for chains and infinite sources); reducers consume the whole input anyway.
 
@@ -96,6 +96,7 @@ Pairs:
 | `reindex` | `reindexArray` |
 | `from` | `fromArray` |
 | `upTo` | `upToArray` |
+| `take` | `takeArray` |
 | `tail` | `tailArray` |
 | `unindex` | `unindexArray` |
 | `merge` | `mergeArray` |
@@ -144,4 +145,4 @@ For anything not covered there, the unit tests under `tests/` are the source of 
 
 ## Companion packages
 
-- [`j45l/rwp-php`](../rwp-php) — Railway Oriented Programming primitives (`Option<T>`, `Result<T, E>`, `Task<T, E>`). Built on top of this library.
+- j45l/monap-php — Monads / Railway Oriented Programming primitives (`Option<T>`, `Result<T, E>`, `Task<T, E>`). Built on top of this library.

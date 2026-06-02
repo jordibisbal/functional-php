@@ -7,7 +7,7 @@ use PHPUnit\Framework\TestCase;
 
 use function j45l\functional\doWhile;
 use function j45l\functional\falseFn;
-use function j45l\functional\nop;
+use function j45l\functional\noop;
 use function PHPUnit\Framework\assertEquals;
 use function PHPUnit\Framework\assertFalse;
 use function PHPUnit\Framework\assertNull;
@@ -34,7 +34,7 @@ class DoWhileTest extends TestCase
     {
         assertEquals(
             42,
-            doWhile(falseFn(...), nop(...), fn () => 42)
+            doWhile(falseFn(...), noop(...), fn () => 42)
         );
     }
 

@@ -1,40 +1,64 @@
 <?php
 
+declare(strict_types=1);
+
 namespace j45l\functional;
 
-/**
- * @param mixed $target
- * @param int|string|array<string|int> $propertyName
- * @param mixed|null $defaultValue
- * @return mixed|null
- */
-function take(mixed $target, array|int|string $propertyName, mixed $defaultValue = null): mixed
-{
-    $takeValue = static function ($target, $propertyName, $defaultValue) {
-        return match (true) {
-            is_object($target) && method_exists($target, $propertyName) =>
-                $target->$propertyName() ?? $defaultValue,
-            is_object($target) =>
-                $target->$propertyName ?? $defaultValue,
-            is_array($target) =>
-                $target[$propertyName] ?? $defaultValue,
-            default =>
-                $defaultValue,
-        };
-    };
+use Generator;
 
-    return match (true) {
-        !is_array($propertyName) =>
-            $takeValue($target, $propertyName, $defaultValue),
-        count($propertyName) === 0 =>
-            $defaultValue,
-        count($propertyName) === 1 =>
-            take($target, first($propertyName), $defaultValue),
-        default =>
-            take(
-                take($target, array_slice($propertyName, 0, -1)[0], $defaultValue),
-                array_slice($propertyName, -1),
-                $defaultValue
-            ),
-    };
+/**
+ * Lazy: yields the first $n elements from $collection, preserving keys.
+ *
+ * Short-circuits the input — if $collection is a generator, iteration stops
+ * after $n elements without consuming the rest.
+ *
+ * If $n <= 0, yields nothing. If $n is larger than the collection, yields
+ * all available elements.
+ *
+ * @template T
+ *
+ * @param iterable<T> $collection
+ *
+ * @return Generator<int|string, T>
+ */
+function take(iterable $collection, int $n): Generator
+{
+    if ($n <= 0) {
+        return;
+    }
+
+    $taken = 0;
+    foreach ($collection as $key => $value) {
+        yield $key => $value;
+
+        if (++$taken >= $n) {
+            return;
+        }
+    }
+}
+
+/**
+ * Eager (`array`-returning) sibling of {@see take()}.
+ *
+ * @template T
+ * @param iterable<T> $collection
+ * @return array<int|string, T>
+ */
+function takeArray(iterable $collection, int $n): array
+{
+    if ($n <= 0) {
+        return [];
+    }
+
+    $result = [];
+    $taken = 0;
+    foreach ($collection as $key => $value) {
+        $result[$key] = $value;
+
+        if (++$taken >= $n) {
+            return $result;
+        }
+    }
+
+    return $result;
 }

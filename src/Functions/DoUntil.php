@@ -14,7 +14,7 @@ use Closure;
  */
 function doUntil(Closure $predicate, Closure $fn, ?Closure $return = null): mixed
 {
-    $return ??= nop(...);
+    $return ??= noop(...);
 
     do {
         $fn();
