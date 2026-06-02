@@ -16,7 +16,7 @@ use Generator;
  * @phpstan-return Generator<int|string, T>
  * @SuppressWarnings(PHPMD.UnusedFormalParameter)
  */
-function upTo(iterable $collection, Closure $predicate = null): Generator
+function upTo(iterable $collection, ?Closure $predicate = null): Generator
 {
     $predicate ??= static fn (mixed $x, $_1, $_2) => (bool) $x;
 
@@ -37,7 +37,7 @@ function upTo(iterable $collection, Closure $predicate = null): Generator
  * @phpstan-return array<int|string, T>
  * @SuppressWarnings(PHPMD.UnusedFormalParameter)
  */
-function upToArray(iterable $collection, Closure $predicate = null): array
+function upToArray(iterable $collection, ?Closure $predicate = null): array
 {
     $predicate ??= static fn (mixed $x, $_1, $_2) => (bool) $x;
 

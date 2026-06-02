@@ -20,7 +20,7 @@ use function iterator_to_array as iteratorToArray;
  * @phpstan-param Closure(T, string|int): bool $predicate
  * @phpstan-return Generator<int|string, T>
  */
-function tail(iterable $collection, Closure $predicate = null): Generator
+function tail(iterable $collection, ?Closure $predicate = null): Generator
 {
     if (!isNull($predicate)) {
         yield from tail(select($collection, $predicate));
@@ -45,7 +45,7 @@ function tail(iterable $collection, Closure $predicate = null): Generator
  * @phpstan-param Closure(T, string|int): bool $predicate
  * @phpstan-return array<int|string, T>
  */
-function tailArray(iterable $collection, Closure $predicate = null): array
+function tailArray(iterable $collection, ?Closure $predicate = null): array
 {
     if (!isNull($predicate)) {
         return tailArray(selectArray($collection, $predicate));

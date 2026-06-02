@@ -14,7 +14,7 @@ use Closure;
  * @phpstan-param T2 $default
  * @phpstan-return ($collection is non-empty-array<T> ? T : T2|null)
  */
-function head(iterable $collection, Closure $predicate = null, mixed $default = null): mixed
+function head(iterable $collection, ?Closure $predicate = null, mixed $default = null): mixed
 {
     return first($collection, $predicate, $default);
 }

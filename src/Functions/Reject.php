@@ -16,7 +16,7 @@ use Generator;
  * @phpstan-return Generator<int|string, T>
  * @SuppressWarnings(PHPMD.UnusedFormalParameter)
  */
-function reject(iterable $collection, Closure $predicate = null): Generator
+function reject(iterable $collection, ?Closure $predicate = null): Generator
 {
     $predicate ??= static fn (mixed $x, $_1, $_2) => (bool) $x;
 
@@ -36,7 +36,7 @@ function reject(iterable $collection, Closure $predicate = null): Generator
  * @phpstan-return array<int|string, T>
  * @SuppressWarnings(PHPMD.UnusedFormalParameter)
  */
-function rejectArray(iterable $collection, Closure $predicate = null): array
+function rejectArray(iterable $collection, ?Closure $predicate = null): array
 {
     $predicate ??= static fn (mixed $x, $_1, $_2) => (bool) $x;
 

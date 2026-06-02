@@ -11,7 +11,7 @@ use function array_merge as arrayMerge;
 /**
  * @param mixed $arguments
  */
-function partialRight(callable $callback, ...$arguments): Closure
+function partialRight(Closure $callback, ...$arguments): Closure
 {
     return static fn(...$innerArguments) => $callback(...arrayMerge($innerArguments, $arguments));
 }

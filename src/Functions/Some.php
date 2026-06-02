@@ -11,7 +11,7 @@ use Closure;
  * @phpstan-param Closure(mixed $value, mixed $index, mixed $collection): bool $predicate
  * @noinspection  PhpPluralMixedCanBeReplacedWithArrayInspection
  */
-function some(iterable $collection, Closure $predicate = null): bool
+function some(iterable $collection, ?Closure $predicate = null): bool
 {
     $predicate ??= static fn ($x) => (bool) $x;
 

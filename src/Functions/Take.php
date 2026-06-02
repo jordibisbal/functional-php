@@ -10,9 +10,9 @@ use Generator;
  * Lazy: yields the first $n elements from $collection, preserving keys.
  *
  * Short-circuits the input — if $collection is a generator, iteration stops
- * after $n elements without consuming the rest.
+ * after $count elements without consuming the rest.
  *
- * If $n <= 0, yields nothing. If $n is larger than the collection, yields
+ * If $count <= 0, yields nothing. If $count is larger than the collection, yields
  * all available elements.
  *
  * @template T
@@ -21,9 +21,9 @@ use Generator;
  *
  * @return Generator<int|string, T>
  */
-function take(iterable $collection, int $n): Generator
+function take(iterable $collection, int $count): Generator
 {
-    if ($n <= 0) {
+    if ($count <= 0) {
         return;
     }
 
@@ -31,7 +31,7 @@ function take(iterable $collection, int $n): Generator
     foreach ($collection as $key => $value) {
         yield $key => $value;
 
-        if (++$taken >= $n) {
+        if (++$taken >= $count) {
             return;
         }
     }
@@ -44,9 +44,9 @@ function take(iterable $collection, int $n): Generator
  * @param iterable<T> $collection
  * @return array<int|string, T>
  */
-function takeArray(iterable $collection, int $n): array
+function takeArray(iterable $collection, int $count): array
 {
-    if ($n <= 0) {
+    if ($count <= 0) {
         return [];
     }
 
@@ -55,7 +55,7 @@ function takeArray(iterable $collection, int $n): array
     foreach ($collection as $key => $value) {
         $result[$key] = $value;
 
-        if (++$taken >= $n) {
+        if (++$taken >= $count) {
             return $result;
         }
     }

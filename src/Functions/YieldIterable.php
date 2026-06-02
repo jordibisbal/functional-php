@@ -12,7 +12,7 @@ use Iterator;
  * @phpstan-param iterable<string|int> $values Collection
  * @noinspection  PhpPluralMixedCanBeReplacedWithArrayInspection
  */
-function yieldIterable(iterable $collection, iterable $values = null): Generator
+function yieldIterable(iterable $collection, ?iterable $values = null): Generator
 {
     if ($values === null) {
         foreach ($collection as $key => $value) {

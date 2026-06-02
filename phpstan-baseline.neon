@@ -7,18 +7,6 @@ parameters:
 			path: src/Functions/Collect.php
 
 		-
-			message: '#^Deprecated in PHP 8\.4\: Parameter \#2 \$predicate \(Closure\) is implicitly nullable via default value null\.$#'
-			identifier: parameter.implicitlyNullable
-			count: 1
-			path: src/Functions/First.php
-
-		-
-			message: '#^Deprecated in PHP 8\.4\: Parameter \#2 \$predicate \(Closure\) is implicitly nullable via default value null\.$#'
-			identifier: parameter.implicitlyNullable
-			count: 2
-			path: src/Functions/From.php
-
-		-
 			message: '#^PHPDoc tag @SuppressWarnings has invalid value \(\(PHPMD\.UnusedFormalParameter\)\)\: Unexpected token "\.UnusedFormalParameter\)", expected ''\)'' at offset 251 on line 8$#'
 			identifier: phpDoc.parseError
 			count: 1
@@ -31,40 +19,10 @@ parameters:
 			path: src/Functions/From.php
 
 		-
-			message: '#^Deprecated in PHP 8\.4\: Parameter \#2 \$predicate \(Closure\) is implicitly nullable via default value null\.$#'
-			identifier: parameter.implicitlyNullable
-			count: 1
-			path: src/Functions/Head.php
-
-		-
-			message: '#^Deprecated in PHP 8\.4\: Parameter \#2 \$predicate \(Closure\) is implicitly nullable via default value null\.$#'
-			identifier: parameter.implicitlyNullable
-			count: 1
-			path: src/Functions/Last.php
-
-		-
 			message: '#^PHPDoc tag @return has invalid value \(Closure\(\.\.\.Closure\)\: mixed\)\: Unexpected token "\(", expected TOKEN_HORIZONTAL_WS at offset 52 on line 3$#'
 			identifier: phpDoc.parseError
 			count: 1
 			path: src/Functions/Let.php
-
-		-
-			message: '#^Deprecated in PHP 8\.4\: Parameter \#3 \$predicate \(Closure\) is implicitly nullable via default value null\.$#'
-			identifier: parameter.implicitlyNullable
-			count: 1
-			path: src/Functions/MapFirst.php
-
-		-
-			message: '#^Deprecated in PHP 8\.4\: Parameter \#2 \$predicate \(Closure\) is implicitly nullable via default value null\.$#'
-			identifier: parameter.implicitlyNullable
-			count: 1
-			path: src/Functions/None.php
-
-		-
-			message: '#^Deprecated in PHP 8\.4\: Parameter \#2 \$predicate \(Closure\) is implicitly nullable via default value null\.$#'
-			identifier: parameter.implicitlyNullable
-			count: 2
-			path: src/Functions/Reject.php
 
 		-
 			message: '#^PHPDoc tag @SuppressWarnings has invalid value \(\(PHPMD\.UnusedFormalParameter\)\)\: Unexpected token "\.UnusedFormalParameter\)", expected ''\)'' at offset 253 on line 8$#'
@@ -79,40 +37,16 @@ parameters:
 			path: src/Functions/Reject.php
 
 		-
-			message: '#^Deprecated in PHP 8\.4\: Parameter \#2 \$predicate \(Closure\) is implicitly nullable via default value null\.$#'
-			identifier: parameter.implicitlyNullable
-			count: 2
-			path: src/Functions/Select.php
-
-		-
-			message: '#^PHPDoc tag @SuppressWarnings has invalid value \(\(PHPMD\.UnusedFormalParameter\)\)\: Unexpected token "\.UnusedFormalParameter\)", expected ''\)'' at offset 253 on line 8$#'
+			message: '#^PHPDoc tag @SuppressWarnings has invalid value \(\(PHPMD\.UnusedFormalParameter\)\)\: Unexpected token "\.UnusedFormalParameter\)", expected ''\)'' at offset 254 on line 8$#'
 			identifier: phpDoc.parseError
 			count: 1
 			path: src/Functions/Select.php
 
 		-
-			message: '#^PHPDoc tag @SuppressWarnings has invalid value \(\(PHPMD\.UnusedFormalParameter\)\)\: Unexpected token "\.UnusedFormalParameter\)", expected ''\)'' at offset 277 on line 8$#'
+			message: '#^PHPDoc tag @SuppressWarnings has invalid value \(\(PHPMD\.UnusedFormalParameter\)\)\: Unexpected token "\.UnusedFormalParameter\)", expected ''\)'' at offset 278 on line 8$#'
 			identifier: phpDoc.parseError
 			count: 1
 			path: src/Functions/Select.php
-
-		-
-			message: '#^Deprecated in PHP 8\.4\: Parameter \#2 \$predicate \(Closure\) is implicitly nullable via default value null\.$#'
-			identifier: parameter.implicitlyNullable
-			count: 1
-			path: src/Functions/Some.php
-
-		-
-			message: '#^Deprecated in PHP 8\.4\: Parameter \#2 \$predicate \(Closure\) is implicitly nullable via default value null\.$#'
-			identifier: parameter.implicitlyNullable
-			count: 2
-			path: src/Functions/Tail.php
-
-		-
-			message: '#^Deprecated in PHP 8\.4\: Parameter \#2 \$predicate \(Closure\) is implicitly nullable via default value null\.$#'
-			identifier: parameter.implicitlyNullable
-			count: 2
-			path: src/Functions/UpTo.php
 
 		-
 			message: '#^PHPDoc tag @SuppressWarnings has invalid value \(\(PHPMD\.UnusedFormalParameter\)\)\: Unexpected token "\.UnusedFormalParameter\)", expected ''\)'' at offset 251 on line 8$#'
@@ -125,12 +59,6 @@ parameters:
 			identifier: phpDoc.parseError
 			count: 1
 			path: src/Functions/UpTo.php
-
-		-
-			message: '#^Deprecated in PHP 8\.4\: Parameter \#2 \$values \(iterable\) is implicitly nullable via default value null\.$#'
-			identifier: parameter.implicitlyNullable
-			count: 1
-			path: src/Functions/YieldIterable.php
 
 		-
 			message: '#^Method j45l\\functional\\Sequences\\FibonacciSequence\:\:current\(\) never returns float so it can be removed from the return type\.$#'
